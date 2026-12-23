@@ -1,0 +1,56 @@
+import numpy as np
+import pandas as pd
+df = pd.DataFrame({
+    'Age': [25, 30, 35, np.nan, 45, 30, 120],
+    'Salary': [50000, 60000, 75000, 80000, np.nan, 60000, 95000],
+    'Department': ['HR', 'IT', 'IT', 'Finance', 'HR', 'IT', 'Sales'],
+    'Joined_Date': pd.to_datetime([
+        '2020-01-15',
+        '2019-05-20',
+        '2018-08-10',
+        '2021-03-01',
+        '2017-11-11',
+        '2019-05-20',
+        '2022-07-07',
+    ]),
+})
+print('--- First 5 Rows ---')
+print(df.head())
+print('\n--- Last 5 Rows ---')
+print(df.tail())
+print('\n--- Random Sample ---')
+print(df.sample(2))
+print('\n--- Dimensions (Rows, Columns) ---')
+print(df.shape)
+print('\n--- Column Names & Data Types ---')
+print(df.columns.tolist())
+print(df.dtypes)
+print('\n--- Concise Summary (Non-null counts & Memory usage) ---')
+df.info()
+print('\n--- Missing Values Count ---')
+print(df.isnull().sum())
+print('\n--- Missing Values Percentage ---')
+print((df.isnull().mean() * 100).round(2))
+print('\n--- Duplicate Rows Count ---')
+print(df.duplicated().sum())
+print('\n--- Unique Values per Column ---')
+print(df.nunique())
+print('\n--- Numerical Summary (Mean, Std, Min, Quartiles, Max) ---')
+print(df.describe())
+print('\n--- Categorical/Object Summary (Count, Unique, Top, Freq) ---')
+print(df.describe(include=['object', 'datetime']))
+print('\n--- Skewness & Kurtosis (Distribution Shape) ---')
+print('Skewness:\n', df.skew(numeric_only=True))
+print('Kurtosis:\n', df.kurt(numeric_only=True))
+print('\n--- Frequency Counts for a Categorical Column ---')
+print(df['Department'].value_counts())
+print('\n--- Normalized Proportions (%) ---')
+print(df['Department'].value_counts(normalize=True) * 100)
+print('\n--- Correlation Matrix (Pearson) ---')
+print(df.corr(numeric_only=True))
+print('\n--- Covariance Matrix ---')
+print(df.cov(numeric_only=True))
+print('\n--- Grouped Aggregation ---')
+print(df.groupby('Department')[['Age', 'Salary']].agg(['mean', 'median', 'count']))
+print('\n--- Cross-Tabulation (Contingency Table) ---')
+print(pd.crosstab(df['Department'], df['Age'] > 30))
